@@ -3,10 +3,14 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import admin from 'firebase-admin'
-import serviceAccount from "./serviceAccountKeys.json" with {type:'json'};
+import fs from "fs";
+// import serviceAccount from process.env.GOOGLE_APPLICATION_CREDENTIALS with {type:'json'};
 import bodyParser from 'body-parser'
+import 'dotenv/config'
 
 //configs
+const serviceAccountPath=process.env.GOOGLE_APPLICATION_CREDENTIALS
+const serviceAccount = JSON.parse(fs.readFileSync(serviceAccountPath, 'utf8'));
 const app = express();
 app.use(express.json());
 app.use(cors());
