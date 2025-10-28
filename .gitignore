@@ -24,3 +24,7 @@ logs
 # Editor settings
 .vscode/
 .idea/
+
+# Service account keys
+*.json
+
